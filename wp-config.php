@@ -87,6 +87,16 @@ $table_prefix = 'wp_';
  */
 define( 'WP_DEBUG', false );
 
+if (isset($_SERVER['HTTP_AUTHORIZATION'])) {
+    $_SERVER['AUTHORIZATION'] = $_SERVER['HTTP_AUTHORIZATION'];
+} elseif (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
+    $_SERVER['AUTHORIZATION'] = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
+}
+
+// Para entorno local sin HTTPS
+define('WP_ENVIRONMENT_TYPE', 'local');
+
+
 /* Add any custom values between this line and the "stop editing" line. */
 
 

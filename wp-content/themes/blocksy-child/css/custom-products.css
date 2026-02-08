@@ -38,7 +38,7 @@
 .custom-product-item button {
     margin-top: auto; /* empuja el botón al fondo */
     padding: 10px 15px;
-    background: #0073e6;
+    background-color: rgba(0, 0, 0, 0.7); /* negro con 50% transparencia */
     color: #fff;
     border: none;
     border-radius: 5px;
@@ -67,3 +67,8 @@
 .products-grid .product-card {
     margin-bottom: 20px;
 }
+/*** clase= ct-container-full*/
+[data-vertical-spacing*="top"] {
+    padding-top: 0 !important;
+}
+

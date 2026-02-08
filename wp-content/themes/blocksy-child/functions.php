@@ -25,7 +25,9 @@ function mostrar_productos_fakestore() {
     }
 
     // Empezar a construir la grilla
-   $output = '<div class="custom-product-grid">';
+    $output = '<h1> <span> Inicia el año ahorrando </span> </h1><br>';
+    $output .= '<div class="custom-product-grid">';
+  
 
 	foreach ($products as $product) {
 		$output .= '<div class="custom-product-item">';
@@ -208,5 +210,96 @@ function blocksy_child_enqueue_styles() {
     wp_enqueue_style('custom-products-css', get_stylesheet_directory_uri() . '/css/custom-products.css');
 }
 add_action('wp_enqueue_scripts', 'blocksy_child_enqueue_styles');
+
+
+/*** ApiRest de Leads registrados */
+// add_action('rest_api_init', function () {
+//     register_rest_route('leads/v1', '/contactos', [
+//         'methods'  => 'GET',
+//         'callback' => 'get_flamingo_leads',
+// 		'permission_callback' => '__return_true',
+//         // 'permission_callback' => function () {
+			
+//         //     return current_user_can('manage_options'); // solo admin
+//         // }
+//     ]);
+// });
+
+// function get_flamingo_leads_correct() {
+//     $messages = Flamingo_Inbound::find_all(); // trae todos los leads
+//     $leads = [];
+
+//     foreach ($messages as $msg) {
+//         $leads[] = [
+//             'id'         => $msg->ID,
+//             'name'       => $msg->get_meta('your-name'),
+//             'email'      => $msg->get_meta('your-email'),
+//             'product_id' => $msg->get_meta('product_id'),
+//             'subject'    => $msg->get_meta('your-subject'),
+//             'message'    => $msg->get_meta('your-message'),
+//             'date'       => $msg->get_date_created()->format('Y-m-d H:i')
+//         ];
+//     }
+
+//     return rest_ensure_response($leads);
+// }
+
+add_action('rest_api_init', function () {
+
+    register_rest_route('leads/v1', '/contactos', [
+        'methods' => 'GET',
+        'callback' => function () {
+
+            $args = [
+                'post_type' => 'flamingo_inbound',
+                'posts_per_page' => 50,
+                'post_status' => 'publish',
+            ];
+
+            $query = new WP_Query($args);
+            
+            $leads = [];
+
+            if ($query->have_posts()) {
+                while ($query->have_posts()) {
+                    $query->the_post();
+                    $post_id = get_the_ID();
+
+                    $data = get_post_meta($post_id, '_inbound_data', true);
+                    //$post_id = 123; // ID del post
+                    $nombre = get_post_meta($post_id, 'your-name', true);
+                    $emails = get_post_meta($post_id, 'your-email', false);
+                    //get_post_meta($post_id, $key, $single);
+
+                    die(json_encode(get_the_content()));
+                    $leads[] = [
+                        'id'         => $post_id,
+                        'name'       => $data['your-name'] ?? '',
+                        'email'      => $data['your-email'] ?? '',
+                        'product_id' => $data['product_id'] ?? '',
+                        'subject'    => $data['your-subject'] ?? '',
+                        'message'    => $data['your-message'] ?? '',
+                        'date'       => get_the_date('Y-m-d H:i', $post_id),
+                    ];
+                }
+                wp_reset_postdata();
+            }
+
+            return rest_ensure_response($leads);
+        },
+        'permission_callback' => '__return_true',
+        // 'permission_callback' => function () {
+        //     return current_user_can('manage_options');
+        // }
+    ]);
+
+});
+
+
+
+
+
+/** END ApiRest de Leads registrados */
+
 
 

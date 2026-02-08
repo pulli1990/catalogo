@@ -15,6 +15,8 @@
 
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     /*height: 300px;*/ /* ajusta según tu diseño */
 }
 
@@ -23,6 +25,10 @@
     height: 100px;
     object-fit: contain;
     margin-bottom: 10px;
+    max-width: 10vw;
+    max-height: 16vh;
+    min-width: 10vw;
+    min-height: 16vh;
 }
 
 .custom-product-item h4 {
@@ -43,6 +49,7 @@
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    width: 10vw;
 }
 
 
@@ -53,6 +60,7 @@
     border: none;
     padding: 8px 12px;
     cursor: pointer;
+    min-width: 90%;
 }
 
 .view-product {
@@ -61,7 +69,11 @@
     border: 1px solid #ccc;
     padding: 8px 12px;
     text-decoration: none;
-    margin-left: 5px;
+    min-width: 90%;
+    min-width: 89%;
+    margin-top: 10px;
+    border-radius: 5px;
+    margin-left: 0px !important;
 }
 
 .products-grid .product-card {
@@ -72,3 +84,27 @@
     padding-top: 0 !important;
 }
 
+
+/** Btn enviar leads*/
+.wpcf7-submit {
+    background-color: rgba(0, 0, 0, 0.7) !important;   /* negro sólido */
+    color: #fff;              /* texto blanco */
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    min-width: 100%;
+}
+
+.wpcf7-submit:hover {
+    background-color: rgb(0, 0, 0) !important; /* negro con transparencia al pasar el mouse */
+}
+
+.titulo-home{
+    text-align: center;
+}
+
+.product-detail{ 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

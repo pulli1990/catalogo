@@ -9,7 +9,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 // Shortcode para mostrar productos de FakeStoreAPI
 function mostrar_productos_fakestore() {
-    $api_url = 'https://fakestoreapi.com/products?limit=12';
+    $api_url = 'https://fakestoreapi.com/products?limit=24';
 
     // Hacer la petición HTTP
     $response = wp_remote_get($api_url);
@@ -25,7 +25,7 @@ function mostrar_productos_fakestore() {
     }
 
     // Empezar a construir la grilla
-    $output = '<h1> <span> Inicia el año ahorrando </span> </h1><br>';
+    $output = '<div class="titulo-home"> <h1> <span > Inicia el año ahorrando </span> </h1> </div><br>';
     $output .= '<div class="custom-product-grid">';
   
 

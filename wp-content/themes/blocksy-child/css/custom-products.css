@@ -1,0 +1,69 @@
+.custom-product-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.custom-product-item {
+    border: 1px solid #ccc;
+    padding: 15px;
+    width: 220px;
+    text-align: center;
+    border-radius: 5px;
+    background: #f9f9f9;
+
+    display: flex;
+    flex-direction: column;
+    /*height: 300px;*/ /* ajusta según tu diseño */
+}
+
+.custom-product-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.custom-product-item h4 {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+.custom-product-item p {
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.custom-product-item button {
+    margin-top: auto; /* empuja el botón al fondo */
+    padding: 10px 15px;
+    background: #0073e6;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+/* Detalle del producto*/
+.select-product {
+    background-color: #0073e6;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.view-product {
+    background-color: #f2f2f2;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.products-grid .product-card {
+    margin-bottom: 20px;
+}
